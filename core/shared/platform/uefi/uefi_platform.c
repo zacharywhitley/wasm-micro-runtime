@@ -3,13 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  */
 
+#include "platform_internal.h"
 #include "platform_api_vmcore.h"
 #include "platform_api_extension.h"
 
-/* Global UEFI system table pointers */
-EFI_SYSTEM_TABLE *gST = NULL;
-EFI_BOOT_SERVICES *gBS = NULL;
-EFI_RUNTIME_SERVICES *gRT = NULL;
+/* Global UEFI system table pointers (provided by UEFI libraries) */
+extern EFI_SYSTEM_TABLE *gST;
+extern EFI_BOOT_SERVICES *gBS;
+extern EFI_RUNTIME_SERVICES *gRT;
 
 /* Memory tracking for cleanup */
 uefi_mem_block_t *g_mem_blocks = NULL;
@@ -22,13 +23,15 @@ uefi_platform_init(EFI_SYSTEM_TABLE *SystemTable)
         return EFI_SUCCESS;
     }
 
-    gST = SystemTable;
-    gBS = SystemTable->BootServices;
-    gRT = SystemTable->RuntimeServices;
-    
+    // gST, gBS, gRT are automatically initialized by UEFI library constructors
+    // Just verify they're available
+    if (!gST || !gBS || !gRT) {
+        return EFI_NOT_READY;
+    }
+
     g_mem_blocks = NULL;
     platform_initialized = TRUE;
-    
+
     return EFI_SUCCESS;
 }
 

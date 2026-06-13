@@ -37,7 +37,9 @@
  */
 
 #define ASSERT_NOT_IMPLEMENTED() bh_assert(!"not implemented")
+#ifndef UNREACHABLE
 #define UNREACHABLE() bh_assert(!"unreachable")
+#endif
 
 typedef struct wasm_module_ex_t {
     struct WASMModuleCommon *module_comm_rt;
@@ -5369,6 +5371,10 @@ wasm_extern_new_empty(wasm_store_t *store, wasm_externkind_t extern_kind)
     return NULL;
 }
 
+/* Enable SSE for double-returning functions in UEFI (required for FP return values) */
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI)
+__attribute__((target("sse")))
+#endif
 double
 wasm_instance_sum_wasm_exec_time(const wasm_instance_t *instance)
 {
@@ -5379,6 +5385,9 @@ wasm_instance_sum_wasm_exec_time(const wasm_instance_t *instance)
 #endif
 }
 
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI)
+__attribute__((target("sse")))
+#endif
 double
 wasm_instance_get_wasm_func_exec_time(const wasm_instance_t *instance,
                                       const char *name)

@@ -5891,6 +5891,9 @@ static V128FuncPtr invokeNative_V128 = (V128FuncPtr)(uintptr_t)invokeNative;
 #if defined(__GNUC__) || defined(__clang__)
 __attribute__((no_sanitize_address))
 #endif
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI)
+__attribute__((target("sse")))
+#endif
 bool
 wasm_runtime_invoke_native(WASMExecEnv *exec_env, void *func_ptr,
                            const WASMFuncType *func_type, const char *signature,

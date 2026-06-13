@@ -197,6 +197,9 @@ rotr64(uint64 n, uint64 c)
     return (n >> c) | (n << ((0 - c) & mask));
 }
 
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI)
+__attribute__((target("sse")))
+#endif
 static inline float32
 f32_min(float32 a, float32 b)
 {
@@ -208,6 +211,9 @@ f32_min(float32 a, float32 b)
         return a > b ? b : a;
 }
 
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI)
+__attribute__((target("sse")))
+#endif
 static inline float32
 f32_max(float32 a, float32 b)
 {
@@ -219,6 +225,9 @@ f32_max(float32 a, float32 b)
         return a > b ? a : b;
 }
 
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI)
+__attribute__((target("sse")))
+#endif
 static inline float64
 f64_min(float64 a, float64 b)
 {
@@ -230,6 +239,9 @@ f64_min(float64 a, float64 b)
         return a > b ? b : a;
 }
 
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI)
+__attribute__((target("sse")))
+#endif
 static inline float64
 f64_max(float64 a, float64 b)
 {
@@ -315,6 +327,9 @@ popcount64(uint64 u)
     return ret;
 }
 
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI)
+__attribute__((target("sse")))
+#endif
 static float
 local_copysignf(float x, float y)
 {
@@ -327,6 +342,9 @@ local_copysignf(float x, float y)
     return ux.f;
 }
 
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI)
+__attribute__((target("sse")))
+#endif
 static double
 local_copysign(double x, double y)
 {
@@ -1558,6 +1576,9 @@ get_global_addr(uint8 *global_data, WASMGlobalInstance *global)
 #define CHECK_INSTRUCTION_LIMIT() (void)0
 #endif
 
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI)
+__attribute__((target("sse")))
+#endif
 static void
 wasm_interp_call_func_bytecode(WASMModuleInstance *module,
                                WASMExecEnv *exec_env,

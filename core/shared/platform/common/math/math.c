@@ -30,6 +30,11 @@
 
 #include "platform_common.h"
 
+/* Enable SSE for floating-point functions in this file (required for UEFI) */
+#if defined(__GNUC__) && defined(BH_PLATFORM_UEFI) && defined(__x86_64__)
+#pragma GCC target("sse")
+#endif
+
 #define __FDLIBM_STDC__
 
 #ifndef FLT_EVAL_METHOD

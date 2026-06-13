@@ -240,8 +240,9 @@ __pragma(pack(pop));
 #endif
 #endif
 
-bh_static_assert(sizeof(hmu_tree_node_t) == 8 + 3 * sizeof(void *));
-bh_static_assert(offsetof(hmu_tree_node_t, left) == 4);
+/* Fixed for 64-bit: account for sizeof(gc_size_t) which is 8 bytes on 64-bit */
+bh_static_assert(sizeof(hmu_tree_node_t) == sizeof(hmu_t) + 3 * sizeof(void *) + sizeof(gc_size_t));
+bh_static_assert(offsetof(hmu_tree_node_t, left) == sizeof(hmu_t));
 
 #define ASSERT_TREE_NODE_ALIGNED_ACCESS(tree_node)                          \
     do {                                                                    \

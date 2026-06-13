@@ -6,7 +6,9 @@
         .align  2
 #ifndef BH_PLATFORM_DARWIN
         .globl invokeNative
+#if !defined(BH_PLATFORM_UEFI)
         .type  invokeNative, function
+#endif
 invokeNative:
 #else
         .globl _invokeNative
